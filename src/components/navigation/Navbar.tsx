@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { navItems } from "@/lib/data";
 import { cn, ease, easeInOut } from "@/lib/utils";
@@ -16,6 +16,8 @@ export default function Navbar() {
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
+  const toggle = useRef<HTMLButtonElement>(null);
+  const firstLink = useRef<HTMLAnchorElement>(null);
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -44,9 +46,28 @@ export default function Navbar() {
     const lenis = window.__lenis;
     if (open) { lenis?.stop(); document.body.style.overflow = "hidden"; }
     else { lenis?.start(); document.body.style.overflow = ""; }
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !open) return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
     window.addEventListener("keydown", esc);
     return () => { window.removeEventListener("keydown", esc); document.body.style.overflow = ""; lenis?.start(); };
+  }, [open]);
+
+  // while the menu is open, keep focus in the header and menu
+  useEffect(() => {
+    if (!open) return;
+    const behind = document.querySelectorAll<HTMLElement>("#main, footer");
+    behind.forEach((el) => (el.inert = true));
+    firstLink.current?.focus({ preventScroll: true });
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", onWide);
+    return () => {
+      behind.forEach((el) => (el.inert = false));
+      wide.removeEventListener("change", onWide);
+    };
   }, [open]);
 
   const go = (id: string) => (e: React.MouseEvent) => {
@@ -118,6 +139,7 @@ export default function Navbar() {
             </div>
 
             <button
+              ref={toggle}
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
@@ -140,7 +162,6 @@ export default function Navbar() {
           <motion.div
             id="mobile-menu"
             role="dialog"
-            aria-modal="true"
             aria-label="Menu"
             initial={{ clipPath: "circle(0% at calc(100% - 2.5rem) 2.75rem)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 2.5rem) 2.75rem)" }}
@@ -152,6 +173,7 @@ export default function Navbar() {
               {navItems.map((n, i) => (
                 <li key={n.id} className="overflow-hidden border-b border-[var(--line)]">
                   <motion.a
+                    ref={i === 0 ? firstLink : undefined}
                     href={`#${n.id}`}
                     onClick={go(n.id)}
                     initial={{ y: "100%" }}

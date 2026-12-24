@@ -67,10 +67,10 @@ export default function Portrait() {
             <motion.div style={{ y }} className="absolute inset-x-0 -inset-y-[9%]">
               <Image
                 src="/divine.jpg"
-                alt="Portrait of Nwose Onyeka Divine, arms crossed in a striped tee"
+                alt="Portrait of Nwose Onyeka Divine, hands in pockets in a green shirt"
                 fill
                 sizes="(min-width: 1024px) 520px, (min-width: 640px) 480px, 90vw"
-                className="object-cover object-[50%_18%] transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+                className="object-cover object-top transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
               />
             </motion.div>
 

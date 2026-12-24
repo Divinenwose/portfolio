@@ -1,6 +1,5 @@
 /**
  * All editable content lives here.
- * TODO (owner): replace every URL marked PLACEHOLDER with the real one.
  */
 
 export const profile = {
@@ -12,8 +11,8 @@ export const profile = {
   email: "nwosedivine40@gmail.com",
   // WhatsApp (Nigeria): 08069248565 -> 2348069248565, opens a chat with the message below pre-filled
   whatsapp: `https://wa.me/2348069248565?text=${encodeURIComponent("Hi Divine, I saw your portfolio and I would like to talk about a project.")}`,
-  github: "https://github.com/Divinenwose", // PLACEHOLDER – add your GitHub profile URL
-  linkedin: "https://www.linkedin.com/in/divine-nwose-a90b2019a", // PLACEHOLDER – add your LinkedIn profile URL
+  github: "https://github.com/Divinenwose",
+  linkedin: "https://www.linkedin.com/in/divine-nwose-a90b2019a",
 };
 
 export const navItems = [
@@ -39,7 +38,7 @@ export const principles = [
   { title: "Performance", text: "Fast first paint, lean bundles and animation that stays on the GPU." },
   { title: "Accessibility", text: "Semantic markup, keyboard paths and contrast built in from the first commit." },
   { title: "Responsive interfaces", text: "Layouts designed for each screen, not shrunk to fit it." },
-  { title: "Maintainable code", text: "TypeScript, tests where they matter and code the next developer enjoys reading." },
+  { title: "Maintainable code", text: "TypeScript, clear naming and code the next developer enjoys reading." },
 ];
 
 export const experience = [
@@ -136,8 +135,6 @@ export const projects: {
   },
   {
     slug: "john-kennedy-schools",
-    image: "/projects/john-kennedy-schools.webp",
-    imagePosition: "50% 50%",
     name: "John Kennedy Schools",
     description: "The website for a nursery, primary and secondary school in Surulere, Lagos, with academics, online admissions registration, news and a result portal link.",
     category: "School website",
