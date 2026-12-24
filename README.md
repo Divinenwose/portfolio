@@ -10,18 +10,16 @@ npm run build && npm start
 ```
 
 ## Edit your content
-Everything lives in `src/lib/data.ts`. **Replace every line marked `PLACEHOLDER`**:
-GitHub, LinkedIn, each project's live/GitHub link. Project years, stacks and
-experience summaries are drafts, so adjust them to match your real history.
+Text, links, projects and testimonials live in `src/lib/data.ts`.
 
 ## Project visuals
-Project previews are interface mock-ups drawn in code (`components/projects/ProjectVisual.tsx`).
-To use real screenshots, drop images in `public/projects/` and swap the visual for `next/image`.
+Project previews are screenshots in `public/projects/`, set with each project's `image` field and
+framed by `components/projects/ScreenshotFrame.tsx`. A project without an image shows a placeholder.
 
 ## Structure
 ```
 src/components/
-  navigation/  hero/  about/  experience/  projects/  skills/  services/  contact/  footer/
+  navigation/  hero/  about/  experience/  projects/  skills/  services/  testimonials/  contact/  footer/
   ui/          SmoothScroll, Cursor, Magnetic, SplitText, ScrubText, Counter, Reveal, Button
 ```
 

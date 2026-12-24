@@ -79,7 +79,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.1, ease, delay: 0.7 }}
-            className="mt-12 md:absolute md:right-0 md:top-0 md:mt-0"
+            className="mt-12 md:ml-auto md:w-fit"
           >
             <Magnetic strength={0.35}>
               <a
